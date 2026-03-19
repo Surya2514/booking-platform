@@ -94,14 +94,6 @@ public class BookingService {
         return toBookingResponse(booking, lockedSeats);
     }
 
-    // ─── Bulk booking ─────────────────────────────────────────────────────────
-
-    @Transactional
-    public Dtos.BookingResponse bulkBook(Dtos.BulkBookingRequest req) {
-        // Reuse same logic — single transaction covers all seats atomically
-        return bookTickets(new Dtos.BookingRequest(req.showId(), req.userId(), req.seatIds()));
-    }
-
     // ─── Cancellation ─────────────────────────────────────────────────────────
 
     @Transactional

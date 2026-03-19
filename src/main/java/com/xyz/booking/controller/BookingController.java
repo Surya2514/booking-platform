@@ -24,15 +24,6 @@ public class BookingController {
     }
 
     /**
-     * POST /api/v1/bookings/bulk
-     * Bulk booking with optional immediate confirmation.
-     */
-    @PostMapping("/bulk")
-    public ResponseEntity<Dtos.BookingResponse> bulkBook(@RequestBody Dtos.BulkBookingRequest req) {
-        return ResponseEntity.status(201).body(bookingService.bulkBook(req));
-    }
-
-    /**
      * DELETE /api/v1/bookings/{bookingRef}
      * Cancel a booking and release seats.
      */
